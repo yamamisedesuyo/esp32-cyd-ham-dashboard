@@ -1,0 +1,17 @@
+name: build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install platformio
+      - run: cp include/app_config.example.h include/app_config.h
+      - run: pio run -e esp32-2432s028r-st7789
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-bin
+          path: .pio/build/esp32-2432s028r-st7789/firmware.bin
