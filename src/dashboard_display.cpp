@@ -2491,9 +2491,9 @@ void applyBacklight(uint8_t percent) {
 #if TFT_BACKLIGHT_ON == LOW
   duty = 255 - duty;
 #endif
-  ledcSetup(kBacklightChannel, kBacklightFrequency, kBacklightResolution);
-  ledcAttachPin(TFT_BL, kBacklightChannel);
-  ledcWrite(kBacklightChannel, duty);
+  static bool backlightAttached = false;
+if (!backlightAttached) backlightAttached = ledcAttach(TFT_BL, kBacklightFrequency, kBacklightResolution);
+  ledcWrite(TFT_BL, duty);
 #else
   (void)percent;
 #endif
