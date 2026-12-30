@@ -5,6 +5,7 @@
 #include "reset_button.h"
 #include "settings.h"
 #include "setup_portal.h"
+#include "esp_ota_ops.h"
 
 namespace {
 constexpr uint32_t kLoopDelayMs = 10;
@@ -15,7 +16,14 @@ uint8_t g_wifiSpinnerFrame = 0;
 uint32_t g_lastWifiSpinnerMs = 0;
 }
 
+static void reserveBootloaderNextBoot() {
+  const esp_partition_t* factory = esp_partition_find_first(
+      ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, NULL);
+  if (factory) esp_ota_set_boot_partition(factory);
+}
+
 void setup() {
+    reserveBootloaderNextBoot();
   Serial.begin(115200);
   delay(100);
 
